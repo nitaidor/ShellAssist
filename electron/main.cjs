@@ -455,11 +455,12 @@ ipcMain.handle('fetch-ollama-catalog', async (_event, latestModelsToResolve = []
 // Checks GitHub releases for application updates without CORS limitations or stale browser caching
 ipcMain.handle('check-for-updates', async () => {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
 
   try {
     const timestamp = Date.now();
-    const res = await fetch(`https://api.github.com/repos/nitaidor/ShellAssist/releases?per_page=15&_t=${timestamp}`, {
+    const res = await fetch(`https://api.github.com/repos/nitaidor/ShellAssist/releases?per_page=100&_t=${timestamp}`, {
+      cache: 'no-store',
       headers: {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'ShellAssist-Desktop'
