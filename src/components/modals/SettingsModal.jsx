@@ -1121,8 +1121,16 @@ export const SettingsModal = ({
   const selectedIsInstalled = isModelInstalled(selectedModel);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#161b22] border border-[#30363d] w-full max-w-3xl rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={() => {
+        if (!showRecommendedModal) onClose();
+      }}
+    >
+      <div
+        className="bg-[#161b22] border border-[#30363d] w-full max-w-3xl rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between p-6 border-b border-[#30363d] bg-[#0d1117]">
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
             <Settings className="w-6 h-6 text-gray-400" /> Application Settings
